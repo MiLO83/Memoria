@@ -1,3 +1,5 @@
+> **Unofficial FFIX3DVR fork:** experimental field 3D/SBS integration based on Memoria Canary `8886a23` (2026-12-06). [Installer release](https://github.com/MiLO83/FFIX3DVR/releases/tag/v0.3.0-preview.1) · [Integration, build instructions and limitations](FFIX3DVR/README.md). The upstream Memoria README follows below.
+
 ![memoria-logo.jpg](https://github.com/user-attachments/assets/625396cc-7553-4607-9626-9f98917d6073)
 
 ### The Memoria engine is an open-source community rewrite of Final Fantasy IX's engine that aims to add features, fix bugs and expand modding possibilities. It includes built-in improvements (QoL, camera, framerate, audio, controller, UI, options, cheats, shaders...), bugfixes, a mod manager/downloader and a model viewer. [More info here](https://github.com/Albeoris/Memoria/wiki/Project-Overview)
