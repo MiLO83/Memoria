@@ -208,6 +208,7 @@ namespace Memoria
                 if (mainCamera != null && (_cameraPosActual - _cameraPosPrevious).sqrMagnitude < CameraSmoothMovementMaxSqr)
                     mainCamera.transform.position = Vector3.Lerp(_cameraPosPrevious, _cameraPosActual, smoothFactor);
             }
+            Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.ApplyActorDepthOffsets();
         }
 
         public static void ResetState()

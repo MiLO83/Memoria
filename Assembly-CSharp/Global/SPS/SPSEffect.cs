@@ -300,8 +300,10 @@ public class SPSEffect : MonoBehaviour
             scalef *= currentBgCamera.GetViewDistance() / localPos.z;
             if (localPos.z < 0f)
                 isBehindCamera = true;
+            Vector3 projectedPos = localPos;
             localPos.z /= 4f;
             localPos.z += currentBgCamera.depthOffset;
+            Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.TryAdjustFieldSpsLocalPosition(this.fieldMap, projectedPos, ref localPos);
             base.transform.localPosition = new Vector3(localPos.x, localPos.y, localPos.z + this.depthOffset);
             base.transform.localScale = new Vector3(scalef, -scalef, 1f);
             base.transform.localRotation = Quaternion.Euler(this.rot.x, this.rot.y, -this.rot.z);

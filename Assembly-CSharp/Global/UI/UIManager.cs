@@ -192,6 +192,8 @@ public class UIManager : PersistenSingleton<UIManager>
     private void Start()
     {
         this.InitFadeTexture();
+        if (Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.IsEnabled)
+            base.gameObject.EnsureExactComponent<Memoria.FF9DepthVR.FF9DepthVRSbsUiStereo>().Initialize();
         OverlayCanvas instance = PersistenSingleton<OverlayCanvas>.Instance;
         this.fastTrophy = GameObject.Find("UI Root/Submenu Container/Fast Trophy");
         SceneDirector.GetDefaultFadeInTransition();
@@ -328,6 +330,11 @@ public class UIManager : PersistenSingleton<UIManager>
             cameraObject.EnsureExactComponent<PSXCameraAspect>();
         }
         this.battleCamera = cameraObject.GetComponent<Camera>();
+        if (Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.IsEnabled)
+        {
+            cameraObject.EnsureExactComponent<Memoria.FF9DepthVR.FF9DepthVRBattleStereo>();
+            cameraObject.EnsureExactComponent<Memoria.FF9DepthVR.FF9DepthVRSbsUiStereo>().Initialize();
+        }
     }
 
     public void AnchorToUIRoot(GameObject go)

@@ -28,7 +28,9 @@ public class UIFollowTarget : MonoBehaviour
             if (this.target.gameObject.activeInHierarchy)
                 this.lastPosition = this.target.position;
             this.lastWorldMatrix = this.worldCam.worldToCameraMatrix;
-            Vector3 screenPos = this.worldCam.WorldToScreenPoint(this.lastPosition + this.targetTransformOffset);
+            Vector3 screenPos;
+            if (!Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.TryWorldToSbsUiScreenPoint(this.worldCam, this.lastPosition + this.targetTransformOffset, out screenPos))
+                screenPos = this.worldCam.WorldToScreenPoint(this.lastPosition + this.targetTransformOffset);
             if (this.clampToScreen)
             {
                 Single cameraMinX = (Screen.width - this.worldCam.pixelWidth) / 2f;

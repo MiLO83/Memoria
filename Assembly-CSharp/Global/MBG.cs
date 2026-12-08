@@ -2,6 +2,7 @@ using Assets.Scripts.Common;
 using Assets.Sources.Graphics.Movie;
 using Memoria;
 using Memoria.Scripts;
+using Memoria.Scenes;
 using SimpleJSON;
 using System;
 using System.Collections;
@@ -37,6 +38,11 @@ public class MBG : HonoBehavior
         base.HonoAwake();
         this.MBGInitialized = 1;
         this.mbgCamera = this.cameraObject.GetComponent<Camera>();
+        if (Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.IsEnabled)
+        {
+            this.cameraObject.EnsureExactComponent<Memoria.FF9DepthVR.FF9DepthVRSbsUiStereo>().Initialize();
+            this.cameraObject.EnsureExactComponent<Memoria.FF9DepthVR.FF9DepthVRMovieSbsStereo>().Initialize(this.mbgCamera);
+        }
         this.process = this.cameraObject.GetComponent<MovieMaterialProcessor>();
         this.movieMaterial = MovieMaterial.New(this.process);
         this.moviePlane.GetComponent<Renderer>().material = this.movieMaterial.Material;
@@ -51,6 +57,7 @@ public class MBG : HonoBehavior
 
     public override void HonoOnDestroy()
     {
+        this.EndDepthVrMovie();
         MBG.MarkCharacterDepth = false;
         //QualitySettings.vSyncCount = 0;
         this.movieMaterial.Destroy();
@@ -217,6 +224,11 @@ public class MBG : HonoBehavior
         FPSManager.SetTargetFPS(Mathf.RoundToInt((Single)this.movieMaterial.FPS));
         PlayerWindow.Instance.SetTitle($"FMV: {this.movieMaterial.movieKey} | Map: {FF9StateSystem.Common.FF9.fldMapNo} ({FF9StateSystem.Common.FF9.mapNameStr}) | Index/Counter: {PersistenSingleton<EventEngine>.Instance.eBin.getVarManually(EBin.MAP_INDEX_SVR)}/{PersistenSingleton<EventEngine>.Instance.eBin.getVarManually(EBin.SC_COUNTER_SVR)} | Loc: {FF9StateSystem.Common.FF9.fldLocNo}");
         this.movieMaterial.Play();
+        if (Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.IsEnabled)
+        {
+            this.depthVrFieldMap = this.currentFieldMap != null ? this.currentFieldMap : UnityEngine.Object.FindObjectOfType<FieldMap>();
+            Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.BeginMoviePlate(this.depthVrFieldMap, this.movieMaterial, this.moviePlane, this.mbgCamera);
+        }
     }
 
     public void Pause(Boolean doPause)
@@ -310,6 +322,7 @@ public class MBG : HonoBehavior
         vib.VIB_actuatorReset(0);
         this.movieMaterial.Transparency = 0f;
         this.movieMaterial.Stop();
+        this.EndDepthVrMovie();
         this.mbgCamera.depth = -4096f;
         this.MBGInitialized--;
         MBG.MarkCharacterDepth = false;
@@ -375,6 +388,7 @@ public class MBG : HonoBehavior
                             Material material = materials[j];
                             if (skinnedMeshRenderer.material.shader != this.shader)
                             {
+                                this.RememberDepthVrMaterial(skinnedMeshRenderer.material);
                                 skinnedMeshRenderer.material.shader = this.shader;
                                 skinnedMeshRenderer.material.renderQueue = this.renderQueue;
                             }
@@ -694,6 +708,7 @@ public class MBG : HonoBehavior
                         for (Int32 j = 0; j < (Int32)materials.Length; j++)
                         {
                             Material material = materials[j];
+                            this.RememberDepthVrMaterial(material);
                             material.renderQueue = this.renderQueue;
                         }
                     }
@@ -962,6 +977,31 @@ public class MBG : HonoBehavior
     private MovieMaterialProcessor process;
 
     public GameObject moviePlane;
+
+
+    private FieldMap depthVrFieldMap;
+    private readonly Dictionary<Material, KeyValuePair<Shader, Int32>> depthVrMaterials = new Dictionary<Material, KeyValuePair<Shader, Int32>>();
+
+    private void RememberDepthVrMaterial(Material material)
+    {
+        if (Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.IsEnabled && material != null && !this.depthVrMaterials.ContainsKey(material))
+            this.depthVrMaterials.Add(material, new KeyValuePair<Shader, Int32>(material.shader, material.renderQueue));
+    }
+
+    private void EndDepthVrMovie()
+    {
+        if (Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.IsEnabled)
+            Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.EndFieldMoviePlate(this.depthVrFieldMap);
+        this.depthVrFieldMap = null;
+        foreach (KeyValuePair<Material, KeyValuePair<Shader, Int32>> entry in this.depthVrMaterials)
+        {
+            if (entry.Key == null)
+                continue;
+            entry.Key.shader = entry.Value.Key;
+            entry.Key.renderQueue = entry.Value.Value;
+        }
+        this.depthVrMaterials.Clear();
+    }
 
     public GameObject cameraObject;
 

@@ -130,6 +130,9 @@ public class UIKeyTrigger : MonoBehaviour
         try
         {
             GameLoopManager.RaiseUpdateEvent();
+            Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.TryHandleSbsToggleInput();
+            if (Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.WasSbsToggleInputHandledThisFrame)
+                TurboKey = false;
 
             if (UnityXInput.Input.GetAxis("Mouse X") < 1.0 / 1000.0 && UnityXInput.Input.GetAxis("Mouse Y") < 1.0 / 1000.0)
             {
@@ -353,7 +356,7 @@ public class UIKeyTrigger : MonoBehaviour
             return;
         }
 
-        if ((UnityXInput.Input.GetKeyDown(KeyCode.F9) || IsStickCheatTriggered("TurboDialog")) && Configuration.Control.TurboDialog)
+        if ((UnityXInput.Input.GetKeyDown(KeyCode.F9) || IsStickCheatTriggered("TurboDialog")) && Configuration.Control.TurboDialog && !Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.WasSbsToggleInputHandledThisFrame)
             TurboKey = !TurboKey;
     }
 

@@ -409,6 +409,7 @@ public class FieldMap : HonoBehavior
         this.flags |= FieldMapFlags.Unknown128;
         this.walkMesh.ProcessBGI();
         this.walkMesh.UpdateActiveCameraWalkmesh();
+        Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.TryRefresh(this);
         SmoothCamDelay = 4;
         SmoothCamActive = (!SmoothCamExcludeMaps.Contains(FF9StateSystem.Common.FF9.fldMapNo));
         PlayerWindow.UpdateTitle();
@@ -453,6 +454,7 @@ public class FieldMap : HonoBehavior
         this.walkMesh.CreateWalkMesh();
         this.walkMesh.CreateProjectedWalkMesh();
         this.walkMesh.BGI_simInit();
+        Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.TryRefresh(this);
         SmoothCamDelay = 6;
         SmoothCamActive = !SmoothCamExcludeMaps.Contains(FF9StateSystem.Common.FF9.fldMapNo);
         FPSManager.DelayMainLoop(Time.realtimeSinceStartup - loadStartTime);

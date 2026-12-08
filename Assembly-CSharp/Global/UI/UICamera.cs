@@ -1046,7 +1046,7 @@ public class UICamera : MonoBehaviour
     {
         UICamera.mWidth = Screen.width;
         UICamera.mHeight = Screen.height;
-        UICamera.mMouse[0].pos = UnityXInput.Input.mousePosition;
+        UICamera.mMouse[0].pos = Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.RemapSbsPointerPosition(UnityXInput.Input.mousePosition);
         for (Int32 i = 1; i < 3; i++)
         {
             UICamera.mMouse[i].pos = UICamera.mMouse[0].pos;
@@ -1184,7 +1184,7 @@ public class UICamera : MonoBehaviour
         if (UICamera.currentScheme == UICamera.ControlScheme.Touch)
             return;
         UICamera.currentTouch = UICamera.mMouse[0];
-        Vector2 mousePosition = UnityXInput.Input.mousePosition;
+        Vector2 mousePosition = Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.RemapSbsPointerPosition(UnityXInput.Input.mousePosition);
         if (UICamera.currentTouch.ignoreDelta == 0)
         {
             UICamera.currentTouch.delta = mousePosition - UICamera.currentTouch.pos;
@@ -1291,7 +1291,7 @@ public class UICamera : MonoBehaviour
                 UnityEngine.Touch touch = UnityXInput.Input.GetTouch(i);
                 phase = touch.phase;
                 fingerId = touch.fingerId;
-                position = touch.position;
+                position = Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.RemapSbsPointerPosition(touch.position);
                 tapCount = touch.tapCount;
             }
             else
@@ -1368,7 +1368,7 @@ public class UICamera : MonoBehaviour
                 UICamera.currentTouch.pressTime = RealTime.time;
                 UICamera.activeTouches.Add(UICamera.currentTouch);
             }
-            Vector2 mousePosition = UnityXInput.Input.mousePosition;
+            Vector2 mousePosition = Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.RemapSbsPointerPosition(UnityXInput.Input.mousePosition);
             UICamera.currentTouch.delta = mousePosition - UICamera.currentTouch.pos;
             UICamera.currentTouch.pos = mousePosition;
             UICamera.Raycast(UICamera.currentTouch);

@@ -72,6 +72,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AnimationOrTween\Direction.cs" />
+    <Compile Include="Memoria\FF9DepthVR\FF9DepthVRFieldRenderer.cs" />
     <Compile Include="AnimationOrTween\DisableCondition.cs" />
     <Compile Include="AnimationOrTween\EnableCondition.cs" />
     <Compile Include="AnimationOrTween\Trigger.cs" />

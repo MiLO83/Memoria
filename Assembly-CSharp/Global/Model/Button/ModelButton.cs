@@ -35,9 +35,13 @@ public class ModelButton : MonoBehaviour
                 this.lastWorldMatrix = this.worldCam.worldToCameraMatrix;
                 this.worldBottomPos = this.target.position;
                 this.worldTopPos = this.worldBottomPos + new Vector3(0f, this.height, 0f);
-                Vector3 position = this.worldCam.WorldToScreenPoint(this.worldTopPos);
+                Vector3 position;
+                if (!Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.TryWorldToSbsUiScreenPoint(this.worldCam, this.worldTopPos, out position))
+                    position = this.worldCam.WorldToScreenPoint(this.worldTopPos);
                 Vector3 vector = this.uiCam.ScreenToWorldPoint(position);
-                Vector3 position2 = this.worldCam.WorldToScreenPoint(this.worldBottomPos);
+                Vector3 position2;
+                if (!Memoria.FF9DepthVR.FF9DepthVRFieldRenderer.TryWorldToSbsUiScreenPoint(this.worldCam, this.worldBottomPos, out position2))
+                    position2 = this.worldCam.WorldToScreenPoint(this.worldBottomPos);
                 Vector3 vector2 = this.uiCam.ScreenToWorldPoint(position2);
                 Single num = vector.y - vector2.y;
                 Single num2 = num * this.width / this.height;
