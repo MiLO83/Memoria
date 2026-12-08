@@ -1,5 +1,3 @@
-> **Known display issue — investigation ongoing (2026-12-08):** A Steam installation testing this release shows a white screen at the title menu and during opening movies. The issue also occurred after substituting the unmodified bundled Canary runtime; the cause has not yet been isolated. A Direct3D 11 comparison produced a magenta display and is not a confirmed workaround. This installer has not passed in-game validation. We recommend waiting for a verified fix before installing. Existing backups and release assets remain available.
-
 > **Unofficial FFIX3DVR fork:** experimental field 3D/SBS integration based on Memoria Canary `8886a23` (2026-12-06). [Installer release](https://github.com/MiLO83/FFIX3DVR/releases/tag/v0.3.0-preview.1) · [Integration, build instructions and limitations](FFIX3DVR/README.md). The upstream Memoria README follows below.
 
 ![memoria-logo.jpg](https://github.com/user-attachments/assets/625396cc-7553-4607-9626-9f98917d6073)
